@@ -823,14 +823,12 @@ async def get_score_stats(db: AsyncSession, country: str = None):
         for row in result.all()
     ]
 
-async def get_all_crawler_data_for_download(db: AsyncSession, search_request: DataSearchRequest) -> List[CrawlerData]:
+async def get_all_crawler_data_for_download(db: AsyncSession) -> List[CrawlerData]:
     """
-    특정 조건에 맞는 모든 크롤링 데이터를 페이지네이션 없이 조회합니다.
+    조건 없이 DB에 있는 최신 크롤링 데이터 10개를 조회합니다.
     """
-    stmt = select(CrawlerData).filter(
-        CrawlerData.category == search_request.category,
-        CrawlerData.country == search_request.nation
-    ).order_by(CrawlerData.crawled_at.desc())
+    # 🚨 필터링 절(.filter)을 제거하고, order_by와 limit만 사용합니다.
+    stmt = select(CrawlerData).order_by(CrawlerData.crawled_at.desc()).limit(10) 
     
     result = await db.execute(stmt)
     return result.scalars().all()

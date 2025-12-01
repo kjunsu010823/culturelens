@@ -25,7 +25,7 @@ app.middleware('http')(response_wrapper_middleware)
 # CORS Middleware setup
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "https://publicly-flying-crane.ngrok-free.app", "https://culturelens.ngrok.io", "http://localhost:3002"],  # Allows all origins
+    allow_origins=["http://localhost:3000","http://localhost:3001", "https://publicly-flying-crane.ngrok-free.app", "https://culturelens.ngrok.io", "http://localhost:3002"],  # Allows all origins
     allow_credentials=True,
     allow_methods=["*"],  # Allows all methods
     allow_headers=["*"],  # Allows all headers

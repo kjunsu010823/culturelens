@@ -122,7 +122,6 @@ async def get_score_stats_api(
     response_class=StreamingResponse
 )
 async def download_data_zip(
-    request: DataSearchRequest,
     file_format: str = Query("csv", description="메타데이터 파일 형식 (csv 또는 json)"),
     db: AsyncSession = Depends(get_db)
 ):
@@ -133,7 +132,7 @@ async def download_data_zip(
         raise HTTPException(status_code=400, detail="유효하지 않은 파일 형식입니다. 'csv' 또는 'json'을 사용하세요.")
 
     # 1. 데이터 조회 (전체 데이터)
-    data_list = await get_all_crawler_data_for_download(db, request)
+    data_list = await get_all_crawler_data_for_download(db)
     
     if not data_list:
         raise HTTPException(status_code=404, detail="다운로드할 데이터가 없습니다.")
@@ -142,7 +141,7 @@ async def download_data_zip(
     zip_buffer = create_download_zip(data_list, file_format)
     
     # 3. 클라이언트에 스트리밍 응답 전송
-    file_name = f"crawler_data_{request.category}_{request.nation}.zip"
+    file_name = f"crawler_data_recent_10_items.zip"
     
     return StreamingResponse(
         zip_buffer,
@@ -150,7 +149,7 @@ async def download_data_zip(
         headers={
             "Content-Disposition": f"attachment; filename={file_name}"
         }
-    )
+    ) 
 
 # ----------------------------------------------------
 # 4. POST /api/crawl/evaluate (SQLite 검증 및 MySQL 저장 API)
